@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b16">
+<title>Under Maintenance | SHRSYSTEM</title>
+
+<style>
+:root {
+    --bg: #080b16;
+    --card: #11182a;
+    --blue: #60a5fa;
+    --purple: #a78bfa;
+    --yellow: #facc15;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, system-ui, Arial, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    padding: 25px 15px;
+}
+
+button {
+    font: inherit;
+}
+
+/* BACKGROUND */
+
+.background {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.grid-bg {
+    position: absolute;
+    inset: 0;
+    opacity: .12;
+    background-image:
+        linear-gradient(#64748b 1px, transparent 1px),
+        linear-gradient(90deg,#64748b 1px,transparent 1px);
+    background-size: 45px 45px;
+    mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.glow {
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .22;
+    animation: glowMove 9s infinite alternate ease-in-out;
+}
+
+.glow.one {
+    background: #2563eb;
+    top: -170px;
+    left: -100px;
+}
+
+.glow.two {
+    background: #9333ea;
+    bottom: -170px;
+    right: -100px;
+    animation-delay: 3s;
+}
+
+@keyframes glowMove {
+    to { transform: translate(100px, 80px) scale(1.2); }
+}
+
+/* PARTICLES */
+
+.particles {
+    position: absolute;
+    inset: 0;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: #60a5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #60a5fa;
+    animation: particleFloat 7s infinite linear;
+}
+
+@keyframes particleFloat {
+    0% {
+        transform: translateY(100vh) scale(0);
+        opacity: 0;
+    }
+    20% { opacity: 1; }
+    100% {
+        transform: translateY(-100px) scale(1.5);
+        opacity: 0;
+    }
+}
+
+/* MAIN CARD */
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+        145deg,
+        rgba(23,33,57,.96),
+        rgba(11,16,31,.96)
+    );
+    border: 1px solid rgba(148,163,184,.15);
+    border-radius: 30px;
+    padding: 35px;
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.5),
+        inset 0 1px 0 rgba(255,255,255,.06);
+    animation: cardEnter .8s ease both;
+}
+
+@keyframes cardEnter {
+    from {
+        opacity: 0;
+        transform: translateY(35px) scale(.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+.live {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #fbbf24;
+    padding: 9px 13px;
+    border: 1px solid #fbbf2440;
+    border-radius: 30px;
+    background: #fbbf2410;
+}
+
+.live i {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #fbbf24;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .2; }
+}
+
+/* HERO */
+
+.hero {
+    text-align: center;
+    padding-top: 15px;
+}
+
+.scene {
+    height: 285px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 5px auto;
+    max-width: 480px;
+}
+
+/* ROBOT */
+
+.robot {
+    position: relative;
+    width: 145px;
+    height: 170px;
+    z-index: 3;
+    animation: robotFloat 3s ease-in-out infinite;
+}
+
+@keyframes robotFloat {
+    0%,100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-14px) rotate(2deg); }
+}
+
+.robot-head {
+    width: 115px;
+    height: 92px;
+    position: absolute;
+    top: 10px;
+    left: 15px;
+    border-radius: 32px;
+    background: linear-gradient(145deg,#f1f5f9,#94a3b8);
+    border: 5px solid #64748b;
+    box-shadow: 0 10px 20px #0006, inset 0 -7px 10px #64748b50;
+    z-index: 2;
+}
+
+.ear {
+    position: absolute;
+    top: 35px;
+    width: 12px;
+    height: 27px;
+    background: #64748b;
+    border-radius: 5px;
+}
+
+.ear.left { left: -14px; }
+.ear.right { right: -14px; }
+
+.eyes {
+    display: flex;
+    justify-content: center;
+    gap: 17px;
+    margin-top: 24px;
+}
+
+.eye {
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 12px #3b82f6;
+    animation: eyeBlink 4s infinite;
+}
+
+@keyframes eyeBlink {
+    0%,44%,48%,100% { transform: scaleY(1); }
+    46% { transform: scaleY(.1); }
+}
+
+.mouth {
+    width: 30px;
+    height: 8px;
+    border-bottom: 4px solid #334155;
+    border-radius: 50%;
+    margin: 9px auto;
+}
+
+.robot-body {
+    position: absolute;
+    width: 90px;
+    height: 65px;
+    top: 100px;
+    left: 27px;
+    border-radius: 18px;
+    background: linear-gradient(145deg,#cbd5e1,#64748b);
+    border: 4px solid #475569;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -7px 10px #33415550;
+}
+
+.chest-light {
+    width: 27px;
+    height: 27px;
+    border-radius: 50%;
+    background: #2563eb;
+    box-shadow: 0 0 20px #3b82f6;
+    animation: chestPulse 1.5s infinite;
+}
+
+@keyframes chestPulse {
+    50% { opacity: .4; transform: scale(.8); }
+}
+
+.leg {
+    position: absolute;
+    width: 17px;
+    height: 22px;
+    top: 160px;
+    background: #64748b;
+    border-radius: 5px;
+}
+
+.leg.left { left: 43px; }
+.leg.right { right: 43px; }
+
+/* HANDS */
+
+.arm {
+    position: absolute;
+    width: 17px;
+    height: 48px;
+    top: 103px;
+    background: #94a3b8;
+    border-radius: 10px;
+    transform-origin: top center;
+}
+
+.arm.left {
+    left: 9px;
+    transform: rotate(28deg);
+}
+
+.arm.right {
+    right: 5px;
+    transform: rotate(-35deg);
+    animation: hammerArm .8s ease-in-out infinite alternate;
+}
+
+@keyframes hammerArm {
+    to { transform: rotate(-100deg); }
+}
+
+/* TOOLS */
+
+.hammer {
+    position: absolute;
+    right: -24px;
+    top: -30px;
+    font-size: 28px;
+    animation: hammerMove .8s ease-in-out infinite alternate;
+}
+
+@keyframes hammerMove {
+    to { transform: rotate(-30deg) translateY(-5px); }
+}
+
+.gear {
+    position: absolute;
+    font-size: 60px;
+    opacity: .6;
+    animation: rotate 12s linear infinite;
+}
+
+.gear.g1 {
+    left: 40px;
+    top: 45px;
+    color: #60a5fa;
+}
+
+.gear.g2 {
+    right: 35px;
+    bottom: 35px;
+    font-size: 42px;
+    animation-direction: reverse;
+}
+
+@keyframes rotate {
+    to { transform: rotate(360deg); }
+}
+
+.float-item {
+    position: absolute;
+    font-size: 30px;
+    animation: itemFloat 3s infinite ease-in-out;
+}
+
+.item1 { left: 18%; bottom: 45px; }
+.item2 { right: 17%; top: 35px; animation-delay: .7s; }
+.item3 { left: 25%; top: 20px; animation-delay: 1.3s; }
+
+@keyframes itemFloat {
+    50% { transform: translateY(-16px) rotate(15deg); }
+}
+
+/* HEADLINE */
+
+h1 {
+    font-size: clamp(30px,5vw,48px);
+    font-weight: 900;
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    background: linear-gradient(90deg,#60a5fa,#c084fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.description {
+    max-width: 540px;
+    margin: auto;
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+/* FUNNY MESSAGE */
+
+.message-box {
+    max-width: 480px;
+    margin: 25px auto;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    text-align: left;
+    background: rgba(96,165,250,.08);
+    border: 1px solid #60a5fa30;
+    padding: 15px 18px;
+    border-radius: 16px;
+}
+
+.message-icon {
+    font-size: 27px;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0%,90%,100% { transform: rotate(0); }
+    92% { transform: rotate(-15deg); }
+    96% { transform: rotate(15deg); }
+}
+
+.message-text {
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.message-text strong {
+    color: #93c5fd;
+    display: block;
+    margin-bottom: 3px;
+}
+
+/* PROGRESS */
+
+.progress-section {
+    max-width: 480px;
+    margin: 25px auto;
+}
+
+.progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.progress-track {
+    height: 9px;
+    background: #263249;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#3b82f6,#a78bfa);
+    animation: fillProgress 3s ease forwards;
+}
+
+@keyframes fillProgress {
+    to { width: 73%; }
+}
+
+/* BUTTONS */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 13px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 12px;
+    border: 1px solid transparent;
+    transition: .3s;
+}
+
+.btn-primary {
+    color: white;
+    background: linear-gradient(120deg,#2563eb,#7c3aed);
+    box-shadow: 0 7px 25px #2563eb30;
+}
+
+.btn-secondary {
+    color: #cbd5e1;
+    background: #ffffff08;
+    border-color: #ffffff18;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 32px;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff10;
+    text-align: center;
+    color: #64748b;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.footer strong {
+    color: #94a3b8;
+}
+
+/* ROBOT REACTION */
+
+.robot.excited {
+    animation: excited .5s ease-in-out 3;
+}
+
+@keyframes excited {
+    25% { transform: rotate(-15deg) translateY(-15px); }
+    75% { transform: rotate(15deg) translateY(-15px); }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:600px) {
+    body { padding: 15px 12px; }
+
+    .container {
+        padding: 23px 17px;
+        border-radius: 23px;
+    }
+
+    .header { align-items: flex-start; }
+    .logo { font-size: 20px; }
+    .live { font-size: 8px; padding: 8px; }
+
+    .scene { height: 250px; }
+
+    .gear.g1 { left: 0; }
+    .gear.g2 { right: 0; }
+
+    .item1 { left: 8%; }
+    .item2 { right: 8%; }
+
+    h1 { font-size: 33px; }
+
+    .description { font-size: 13px; }
+
+    .actions { flex-direction: column; }
+
+    .btn { width: 100%; }
+
+    .message-box { margin: 22px auto; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="grid-bg"></div>
+    <div class="glow one"></div>
+    <div class="glow two"></div>
+    <div class="particles" id="particles"></div>
+</div>
+
+<main class="container">
+
+    <header class="header">
+        <div class="logo">SHR<span>SYSTEM</span></div>
+        <div class="live"><i></i> MAINTENANCE MODE</div>
+    </header>
+
+    <section class="hero">
+
+        <div class="scene">
+
+            <div class="gear g1">⚙</div>
+            <div class="gear g2">⚙</div>
+
+            <div class="float-item item1">🔩</div>
+            <div class="float-item item2">✨</div>
+            <div class="float-item item3">🔧</div>
+
+            <div class="robot" id="robot">
+
+                <div class="robot-head">
+                    <div class="ear left"></div>
+                    <div class="ear right"></div>
+
+                    <div class="eyes">
+                        <div class="eye"></div>
+                        <div class="eye"></div>
+                    </div>
+
+                    <div class="mouth"></div>
+                </div>
+
+                <div class="robot-body">
+                    <div class="chest-light"></div>
+                </div>
+
+                <div class="arm left"></div>
+
+                <div class="arm right">
+                    <span class="hammer">🔨</span>
+                </div>
+
+                <div class="leg left"></div>
+                <div class="leg right"></div>
+
+            </div>
+        </div>
+
+        <h1>We're Under <span>Maintenance!</span></h1>
+
+        <p class="description">
+            Something awesome is getting built behind the scenes!
+            Our little robot engineers are working hard to make
+            SHRSYSTEM faster, better and smarter.
+            We'll be back soon. 🚀
+        </p>
+
+    </section>
+
+    <div class="message-box">
+        <div class="message-icon" id="messageIcon">🤖</div>
+        <div class="message-text">
+            <strong>Robot's Daily Update</strong>
+            <span id="funnyMessage">
+                Please wait! I'm fixing bugs. But they keep running away! 😂
+            </span>
+        </div>
+    </div>
+
+    <div class="progress-section">
+        <div class="progress-top">
+            <span>⚙️ System Upgrade in Progress</span>
+            <span>73%</span>
+        </div>
+
+        <div class="progress-track">
+            <div class="progress-fill"></div>
+        </div>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-primary" onclick="robotDance()">
+            🤖 Make Robot Dance
+        </button>
+
+        <button class="btn btn-secondary" onclick="nextJoke()">
+            😂 Tell Me A Joke
+        </button>
+    </div>
+
+    <footer class="footer">
+        © <span id="year"></span>
+        <strong>SHRSYSTEM</strong>. All Rights Reserved.
+        <br>
+        Developer By <strong>Md Sagor Hossain Ruman</strong>
+        <br>
+        <span>Built with ❤️ & a little bit of robot magic.</span>
+    </footer>
+
+</main>
+
+<script>
+/* CURRENT YEAR */
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* PARTICLES */
+const particleBox = document.getElementById("particles");
+
+for (let i = 0; i < 35; i++) {
+    const particle = document.createElement("div");
+    particle.className = "particle";
+
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDelay = Math.random() * 7 + "s";
+    particle.style.animationDuration =
+        (5 + Math.random() * 8) + "s";
+
+    particleBox.appendChild(particle);
+}
+
+/* FUNNY MESSAGES */
+const jokes = [
+    "Please wait! I'm fixing bugs. But they keep running away! 😂",
+    "My engineer told me to work harder. I need a vacation! 🤖",
+    "System upgrade loading... Coffee level critically low! ☕",
+    "I found 99 bugs. Fixed one. Now there are 100! 😭",
+    "Don't worry! I'm smarter than your calculator. Probably! 🤓",
+    "Working hard or hardly working? Don't tell my boss! 😎",
+    "Oops! I accidentally upgraded my own brain! 🧠",
+    "Almost done! Just waiting for my screwdriver to load! 🔧"
+];
+
+let jokeIndex = 0;
+
+function nextJoke() {
+    const message = document.getElementById("funnyMessage");
+    const icon = document.getElementById("messageIcon");
+
+    jokeIndex = (jokeIndex + 1) % jokes.length;
+
+    message.style.opacity = "0";
+
+    setTimeout(() => {
+        message.textContent = jokes[jokeIndex];
+        message.style.opacity = "1";
+    }, 200);
+
+    icon.textContent = "😂";
+
+    setTimeout(() => {
+        icon.textContent = "🤖";
+    }, 700);
+}
+
+/* ROBOT DANCE */
+function robotDance() {
+    const robot = document.getElementById("robot");
+
+    robot.classList.remove("excited");
+
+    void robot.offsetWidth;
+
+    robot.classList.add("excited");
+
+    setTimeout(() => {
+        robot.classList.remove("excited");
+    }, 1600);
+
+    nextJoke();
+}
+
+/* AUTOMATIC FUNNY MESSAGE */
+setInterval(nextJoke, 9000);
+
+</script>
+
+</body>
+</html>
